@@ -145,7 +145,6 @@ fun MapLibreMapView(
                 mapController.setMapClickListener(onMapClick)
                 mapController.setMapDesignTypeChangeListener(state::onMapDesignTypeChange)
                 mapController.setMapLongClickListener(onMapLongClick)
-                cameraRestriction?.let { mapController.setCameraRestriction(it) }
                 state.setController(mapController)
                 // MapLibre draws vector styles natively: a layer with a style
                 // to show hands it over instead of rasterising it. Registered
@@ -212,6 +211,7 @@ fun MapLibreMapView(
         // still uses. Destroying it ends the render thread, whose camera
         // listeners otherwise keep the controller and every overlay alive.
         onDestroyMapView = { mapView -> mapView.onDestroy() },
+        cameraRestriction = cameraRestriction,
         content = content, // This might need adjustment based on how overlays are handled
     )
 }
