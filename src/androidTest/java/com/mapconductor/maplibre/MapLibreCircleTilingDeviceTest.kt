@@ -12,11 +12,11 @@ import com.mapconductor.compose.circle.Circles
 import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
 import com.mapconductor.core.circle.CircleState
 import com.mapconductor.core.features.GeoPoint
-import java.io.File
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 /** Exercises bulk registration through the real map host, not just the core tiler. */
 @RunWith(AndroidJUnit4::class)
@@ -26,26 +26,32 @@ class MapLibreCircleTilingDeviceTest {
     @Test
     fun circlesSwitchBetweenTilesAndNativeAndSurviveStyleReload() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+
         fun design(name: String): MapLibreDesign {
             val file = File(context.cacheDir, "circle-device-$name.json")
-            file.writeText("""{"version":8,"name":"$name","sources":{},"layers":[{"id":"background","type":"background"}]}""")
+            val layers = """[{"id":"background","type":"background"}]"""
+            file.writeText("""{"version":8,"name":"$name","sources":{},"layers":$layers}""")
             return MapLibreDesign(id = name, styleJsonURL = "file://${file.absolutePath}")
         }
         val first = design("first")
         val second = design("second")
         val state = MapLibreViewState(mapDesignType = first, id = "circle-device")
-        val many = (0..2000).map { i ->
-            CircleState(center = GeoPoint(35.6 + i * 0.00001, 139.7), radiusMeters = 20.0, id = "circle-$i")
-        }
+        val many =
+            (0..2000).map { i ->
+                CircleState(center = GeoPoint(35.6 + i * 0.00001, 139.7), radiusMeters = 20.0, id = "circle-$i")
+            }
         var circles by mutableStateOf(many)
         compose.setContent {
             MapLibreMapView(state = state, modifier = Modifier.fillMaxSize()) { Circles(circles) }
         }
+
         fun tiled(design: String): Boolean {
             var result = false
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 val style = state.getMapViewHolder()?.map?.style
-                result = style?.isFullyLoaded == true && style.uri == (if (design == "first") first.styleJsonURL else second.styleJsonURL) &&
+                result =
+                    style?.isFullyLoaded == true &&
+                    style.uri == (if (design == "first") first.styleJsonURL else second.styleJsonURL) &&
                     style.layers.any { it.id.contains(CIRCLE_TILE_LAYER_ID) }
             }
             return result
