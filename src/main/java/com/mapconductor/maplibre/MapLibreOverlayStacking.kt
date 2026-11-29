@@ -1,6 +1,5 @@
 package com.mapconductor.maplibre
 
-import android.util.Log
 import com.mapconductor.core.controller.OverlayKind
 import com.mapconductor.core.controller.OverlayLayerStack
 import com.mapconductor.core.controller.OverlayStacking
@@ -9,6 +8,7 @@ import org.maplibre.android.maps.Style
 import org.maplibre.android.style.layers.Layer
 import org.maplibre.android.style.layers.SymbolLayer
 import java.util.WeakHashMap
+import android.util.Log
 
 /**
  * オーバーレイの層をスタイルのどこへ入れるか（[OverlayStacking] の帯の順）。
@@ -26,7 +26,10 @@ import java.util.WeakHashMap
 internal object MapLibreOverlayStacking {
     private val stacks = WeakHashMap<MapLibreMap, OverlayLayerStack>()
 
-    fun stackOf(map: MapLibreMap): OverlayLayerStack = synchronized(stacks) { stacks.getOrPut(map) { OverlayLayerStack() } }
+    fun stackOf(map: MapLibreMap): OverlayLayerStack =
+        synchronized(stacks) {
+            stacks.getOrPut(map) { OverlayLayerStack() }
+        }
 
     fun key(
         kind: OverlayKind,

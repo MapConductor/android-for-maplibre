@@ -42,13 +42,16 @@ class MapLibreCircleLayer(
             FeatureCollection.fromFeatures(emptyList()),
         )
 
-    /** 塗りレイヤ。レイヤ順序の互換のため id は従来の layerId を引き継ぐ。 */
-    // A fresh native layer on every read. MapLibre releases a Layer's core
-    // object into the style it is added to, and the Java object can never be
-    // added again ("Cannot add layer twice") -- so the one built for the
-    // first style was silently refused by every style loaded after it, and
-    // a design change lost the overlays. Only `setupStyle` reads this, once
-    // per style load.
+    /**
+     * 塗りレイヤ。レイヤ順序の互換のため id は従来の layerId を引き継ぐ。
+     *
+     * A fresh native layer on every read. MapLibre releases a Layer's core
+     * object into the style it is added to, and the Java object can never be
+     * added again ("Cannot add layer twice") -- so the one built for the
+     * first style was silently refused by every style loaded after it, and
+     * a design change lost the overlays. Only `setupStyle` reads this, once
+     * per style load.
+     */
     val layer: FillLayer
         get() =
             FillLayer(layerId, sourceId).apply {
