@@ -1,8 +1,5 @@
 package com.mapconductor.maplibre
 
-import android.graphics.Bitmap
-import android.graphics.Color
-import android.graphics.drawable.BitmapDrawable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +20,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.maplibre.android.maps.Style
 import java.io.File
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 
 /**
  * A ground image survives the map design changing under it.
@@ -44,6 +44,7 @@ class MapLibreGroundImageStyleChangeTest {
     @Before
     fun writeStyles() {
         val dir = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
+
         fun style(name: String): MapLibreDesign {
             val file = File(dir, "mc-groundimage-$name.json")
             file.writeText(
@@ -69,7 +70,12 @@ class MapLibreGroundImageStyleChangeTest {
     private fun currentStyle(state: MapLibreViewState): Style? {
         var style: Style? = null
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            style = state.getMapViewHolder()?.map?.style?.takeIf { it.isFullyLoaded }
+            style =
+                state
+                    .getMapViewHolder()
+                    ?.map
+                    ?.style
+                    ?.takeIf { it.isFullyLoaded }
         }
         return style
     }
@@ -84,18 +90,28 @@ class MapLibreGroundImageStyleChangeTest {
         return found
     }
 
-    private fun styleNamed(state: MapLibreViewState, design: MapLibreDesign): Style? {
+    private fun styleNamed(
+        state: MapLibreViewState,
+        design: MapLibreDesign,
+    ): Style? {
         var style: Style? = null
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            style = state.getMapViewHolder()?.map?.style
-                ?.takeIf { it.isFullyLoaded && it.uri == design.styleJsonURL }
+            style =
+                state
+                    .getMapViewHolder()
+                    ?.map
+                    ?.style
+                    ?.takeIf { it.isFullyLoaded && it.uri == design.styleJsonURL }
         }
         return style
     }
 
     private var shown by mutableStateOf(true)
 
-    private fun show(state: MapLibreViewState, image: GroundImageState) {
+    private fun show(
+        state: MapLibreViewState,
+        image: GroundImageState,
+    ) {
         compose.setContent {
             MapLibreMapView(state = state, modifier = Modifier.fillMaxSize()) {
                 if (shown) GroundImage(image)

@@ -1,6 +1,5 @@
 package com.mapconductor.maplibre
 
-import android.view.View
 import com.mapconductor.core.features.GeoRectBounds
 import com.mapconductor.core.map.CameraPaddingEmulation
 import com.mapconductor.core.map.CameraRestriction
@@ -11,6 +10,7 @@ import com.mapconductor.core.map.buildVisibleRegion
 import com.mapconductor.maplibre.zoom.ZoomAltitudeConverter
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.constants.MapLibreConstants
+import android.view.View
 import kotlinx.coroutines.launch
 
 /**

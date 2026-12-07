@@ -2,8 +2,8 @@ package com.mapconductor.maplibre
 
 import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
 import com.mapconductor.core.circle.CircleTiler
-import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.mapconductor.core.circle.OnCircleEventHandler
+import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.mapconductor.core.controller.BaseMapViewController
 import com.mapconductor.core.features.GeoPointInterface
 import com.mapconductor.core.features.GeoRectBounds
@@ -233,8 +233,7 @@ class MapLibreViewController(
      * looked right because the whole set goes on again at
      * [styleLoadedListener].
      */
-    internal fun isShowingRequestedStyle(): Boolean =
-        loadedStyle() != null && loadedStyleUrl == requestedStyleUrl
+    internal fun isShowingRequestedStyle(): Boolean = loadedStyle() != null && loadedStyleUrl == requestedStyleUrl
 
     private var mapDesignTypeChangeListener: MapLibreDesignTypeChangeHandler? = null
 
@@ -421,7 +420,8 @@ class MapLibreViewController(
                 MapLibreOverlayStacking.key(com.mapconductor.core.controller.OverlayKind.Marker),
             )
             ensureGeoJsonSource(style, renderer.dragLayer.sourceId)
-            MapLibreOverlayStacking.add(holder.map, style, renderer.dragLayer.layer, MapLibreOverlayStacking.MARKER_DRAG)
+            MapLibreOverlayStacking
+                .add(holder.map, style, renderer.dragLayer.layer, MapLibreOverlayStacking.MARKER_DRAG)
             renderer.redraw()
             renderer.drawDragLayer()
         }
