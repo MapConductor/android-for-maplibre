@@ -486,6 +486,8 @@ public final class com.mapconductor.maplibre.raster.MapLibreRasterLayerControlle
   public com.mapconductor.maplibre.raster.MapLibreRasterLayerController(com.mapconductor.core.raster.RasterLayerManagerInterface, com.mapconductor.maplibre.raster.MapLibreRasterLayerOverlayRenderer, int, kotlin.jvm.internal.DefaultConstructorMarker);
   public java.lang.Object add(java.util.List<com.mapconductor.core.raster.RasterLayerState>, kotlin.coroutines.Continuation<? super kotlin.Unit>);
   public java.lang.Object update(com.mapconductor.core.raster.RasterLayerState, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public java.lang.Object upsert(com.mapconductor.core.raster.RasterLayerState, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public java.lang.Object removeById(java.lang.String, kotlin.coroutines.Continuation<? super kotlin.Unit>);
   public java.lang.Object clear(kotlin.coroutines.Continuation<? super kotlin.Unit>);
   public void destroy();
   public java.lang.Object update(java.lang.Object, kotlin.coroutines.Continuation);
