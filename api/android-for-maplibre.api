@@ -204,6 +204,7 @@ public interface com.mapconductor.maplibre.MapLibreViewControllerInterface exten
 public final class com.mapconductor.maplibre.MapLibreViewControllerInterface$DefaultImpls {
   public static void setCameraRestriction(com.mapconductor.maplibre.MapLibreViewControllerInterface, com.mapconductor.core.map.CameraRestriction);
   public static void applyUISettings(com.mapconductor.maplibre.MapLibreViewControllerInterface, com.mapconductor.core.map.MapUISettings);
+  public static kotlin.jvm.functions.Function0<kotlin.Unit> addMapClickObserver(com.mapconductor.maplibre.MapLibreViewControllerInterface, kotlin.jvm.functions.Function1<? super com.mapconductor.core.features.GeoPoint, kotlin.Unit>);
   public static void setMarkerAnimationOverlayHost(com.mapconductor.maplibre.MapLibreViewControllerInterface, com.mapconductor.core.marker.MarkerAnimationOverlayHost);
 }
 public final class com.mapconductor.maplibre.MapLibreViewControllerKt {
