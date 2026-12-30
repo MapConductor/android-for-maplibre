@@ -10,7 +10,7 @@ kotlin = "2.4.20"
 
 composeBom = "2026.09.00"
 lifecycleRuntimeKtx = "2.11.0"
-mapLibreSdk = "13.7.1"
+mapLibreSdk = "13.9.0"
 mapLibreAnnotation = "3.0.2"
 activityCompose = "1.13.0"
 ktLint = "14.2.0"
